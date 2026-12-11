@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <meta name="description" content="Nutrify makes mindful eating and everyday nutrition tracking simple." />
+    <title>Nutrify — your daily food companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/theme.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <section class="auth-screen" id="auth-screen">
+      <div class="auth-visual">
+        <a class="brand auth-brand" href="#login"><span class="brand-mark">n</span><span>nutrify<span class="brand-period">.</span></span></a>
+        <div class="auth-visual-copy"><span class="auth-overline">A HEALTHIER ROUTINE, MADE SIMPLE</span><h1>Feel good<br>about what<br>you eat<span>.</span></h1><p>Small, mindful choices add up. Keep your food diary and nutrition in one calm, simple place.</p></div>
+        <div class="nutrition-orbit" aria-hidden="true"><div class="orbit-path orbit-path-one"></div><div class="orbit-path orbit-path-two"></div><div class="orbit-center"><span class="orbit-n">n</span><span>GOODNESS<br>IN EVERY BITE</span></div><span class="orbit-point point-one"></span><span class="orbit-point point-two"></span><span class="orbit-point point-three"></span><div class="orbit-label orbit-label-one"><b>01</b><span>PLANTS</span></div><div class="orbit-label orbit-label-two"><b>02</b><span>BALANCE</span></div><div class="orbit-label orbit-label-three"><b>03</b><span>ENERGY</span></div></div>
+        <div class="auth-visual-footer"><span>✳</span> Your everyday food companion</div>
+      </div>
+      <div class="auth-panel"><div class="auth-form-wrap"><div class="auth-welcome"><span class="auth-overline">WELCOME TO NUTRIFY</span><h2 id="auth-title">Welcome back</h2><p id="auth-intro">Sign in to continue your nutrition journey.</p></div><div class="auth-tabs"><button class="auth-tab selected" data-auth-mode="login" type="button">Sign in</button><button class="auth-tab" data-auth-mode="register" type="button">Create account</button></div><form id="auth-form" class="auth-form"></form><p class="auth-message" id="auth-message" role="status" aria-live="polite"></p><p class="auth-privacy">Your information stays private and secure.</p></div><div class="auth-panel-footer">© 2026 Nutrify <span>·</span> Made for everyday wellbeing</div></div>
+    </section>
+    <div class="app-shell" hidden>
+      <aside class="sidebar">
+        <a class="brand" href="#dashboard" aria-label="Nutrify home"><span class="brand-mark">n</span><span>nutrify<span class="brand-period">.</span></span></a>
+        <div class="side-label">MENU</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span>Overview</button>
+          <button class="nav-item" data-view="diary"><span class="nav-icon">▤</span>Food diary</button>
+          <button class="nav-item" data-view="foods"><span class="nav-icon">⌕</span>Food library</button>
+          <button class="nav-item" data-view="recipes"><span class="nav-icon">♧</span>Recipes</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <button class="profile-button" id="profile-button"><span class="avatar" id="avatar">G</span><span class="profile-copy"><strong id="profile-name">Guest</strong><small id="profile-email">Your food journey</small></span><span class="profile-more">···</span></button>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar"><div class="mobile-brand"><span class="brand-mark">n</span> nutrify<span class="brand-period">.</span></div><div class="crumb"><strong id="crumb-current">Overview</strong></div><div class="topbar-actions"><span class="today-label" id="today-label"></span><button class="top-avatar" id="top-avatar" aria-label="Sign in or out">G</button></div></header>
+        <nav class="mobile-nav" aria-label="Main navigation"><button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><small>Home</small></button><button class="nav-item" data-view="diary"><span class="nav-icon">▤</span><small>Diary</small></button><button class="nav-item" data-view="foods"><span class="nav-icon">⌕</span><small>Foods</small></button><button class="nav-item" data-view="recipes"><span class="nav-icon">♧</span><small>Recipes</small></button></nav>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <section class="view active" id="view-dashboard">
+          <div class="welcome-row"><div><h1 id="welcome-title">Today at a glance<span class="title-period">.</span></h1><p class="intro-copy">Your food and nutrition for the day.</p></div><button class="primary-button" data-view="diary">+ Log food</button></div>
+          <div class="dashboard-grid">
+            <article class="card calorie-card"><div class="card-heading"><div><span class="section-kicker">CALORIES</span><h2>Daily intake</h2></div><span class="soft-pill">2,000 kcal goal</span></div><div class="calorie-content"><div class="ring-wrap"><svg class="progress-ring" viewBox="0 0 180 180" aria-label="Calories consumed"><circle class="ring-track" cx="90" cy="90" r="75"></circle><circle class="ring-progress" id="calorie-ring" cx="90" cy="90" r="75"></circle></svg><div class="ring-label"><strong id="calories-eaten">0</strong><span>kcal eaten</span></div></div><div class="calorie-stats"><div class="stat-line"><span>Eaten</span><strong id="eaten-label">0 kcal</strong></div><div class="stat-line"><span>Daily goal</span><strong id="goal-label">2,000 kcal</strong></div><div class="stat-line remaining-line"><span>Remaining</span><strong id="remaining-label">2,000 kcal</strong></div></div></div></article>
+            <article class="card macros-card"><div class="card-heading"><div><span class="section-kicker">NUTRIENTS</span><h2>Macros</h2></div></div><div class="macro-list"><div class="macro-row"><div class="macro-label"><span><strong>Protein</strong><small><b id="protein-value">0</b> / 120 g</small></span><strong class="macro-percent" id="protein-percent">0%</strong></div><div class="bar-track"><span class="bar-fill protein-fill" id="protein-bar"></span></div></div><div class="macro-row"><div class="macro-label"><span><strong>Carbs</strong><small><b id="carbs-value">0</b> / 250 g</small></span><strong class="macro-percent" id="carbs-percent">0%</strong></div><div class="bar-track"><span class="bar-fill carbs-fill" id="carbs-bar"></span></div></div><div class="macro-row"><div class="macro-label"><span><strong>Fat</strong><small><b id="fats-value">0</b> / 70 g</small></span><strong class="macro-percent" id="fats-percent">0%</strong></div><div class="bar-track"><span class="bar-fill fats-fill" id="fats-bar"></span></div></div></div></article>
+            <article class="card diary-card"><div class="card-heading"><div><span class="section-kicker">YOUR DAY, AT A GLANCE</span><h2>Today’s food diary</h2></div><button class="text-link" data-view="diary">View diary <span>→</span></button></div><div id="dashboard-meals" class="meal-list"></div><button class="add-meal-button" data-view="diary"><span>＋</span> Add something you ate</button></article>
+          </div>
+        </section>
+
+        <section class="view" id="view-diary"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR FOOD JOURNAL</div><h1>Food diary<span class="title-period">.</span></h1><p class="intro-copy">Keep track of the little things that make a big difference.</p></div><label class="date-picker">Day <input id="diary-date" type="date" /></label></div><div class="diary-layout"><div class="card log-card"><div class="card-heading"><div><span class="section-kicker">ADD TO YOUR DAY</span><h2>Log a meal</h2></div><span class="meal-count" id="meal-count">0 meals</span></div><form id="food-search-form" class="search-form"><label for="food-search">Find a food</label><div class="search-input-wrap"><span>⌕</span><input id="food-search" type="search" placeholder="Try “banana” or “dal”" autocomplete="off"/><button type="submit">Search</button></div><p class="form-hint">Search your Nutrify food library to add nutrition details.</p></form><div id="search-results" class="search-results"><div class="empty-search"><span>⌕</span><p>Search for a food to get started</p></div></div></div><div class="card day-summary"><span class="section-kicker">DAY SUMMARY</span><h2>Your nutrition</h2><div class="summary-number"><strong id="diary-calories">0</strong><span>kcal</span></div><div class="summary-track"><span id="diary-calorie-bar"></span></div><div class="summary-caption"><span>0 eaten</span><span>2,000 goal</span></div><div class="summary-divider"></div><div class="summary-macro"><span>Protein</span><strong id="diary-protein">0 g</strong></div><div class="summary-macro"><span>Carbohydrates</span><strong id="diary-carbs">0 g</strong></div><div class="summary-macro"><span>Fat</span><strong id="diary-fats">0 g</strong></div><div class="summary-flower">✿</div></div></div><div class="card full-diary"><div class="card-heading"><div><span class="section-kicker">MEALS & SNACKS</span><h2>What you’ve had</h2></div></div><div id="diary-meals" class="meal-list full-meal-list"></div></div></section>
+
+        <section class="view" id="view-foods"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> KNOW WHAT’S ON YOUR PLATE</div><h1>Food library<span class="title-period">.</span></h1><p class="intro-copy">Look up nutrition information and add your favourites to today’s diary.</p></div></div><div class="card library-card"><form id="library-search-form" class="library-search"><span>⌕</span><input id="library-search" type="search" placeholder="Search foods by name…"/><button class="primary-button" type="submit">Search foods</button></form><div class="library-filter"><span>Browse foods</span><span class="soft-pill"><span class="pill-dot"></span> Nutrient details</span></div><div id="food-grid" class="food-grid"></div></div></section>
+
+        <section class="view" id="view-recipes"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> FIND YOUR NEXT FAVOURITE</div><h1>Recipes to love<span class="title-period">.</span></h1><p class="intro-copy">Fresh ideas for meals that make you feel good.</p></div></div><div class="recipe-toolbar"><label class="recipe-search"><span>⌕</span><input id="recipe-search" type="search" placeholder="Search recipes…" /></label><div class="recipe-filters"><button class="filter-chip selected" data-filter="all">All recipes</button><button class="filter-chip" data-filter="breakfast">Breakfast</button><button class="filter-chip" data-filter="lunch">Lunch</button><button class="filter-chip" data-filter="dinner">Dinner</button></div></div><div id="recipe-grid" class="recipe-grid"><div class="loading-state">Finding something delicious…</div></div></section>
+
+        <footer class="footer"><a class="footer-brand" href="#dashboard">nutrify<span class="brand-period">.</span></a><span>Every day is a fresh start.</span></footer>
+      </main>
+    </div>
+    <div class="recipe-modal-backdrop" id="recipe-modal" hidden><article class="recipe-detail-modal" role="dialog" aria-modal="true" aria-labelledby="recipe-detail-title"><button class="recipe-modal-close" id="recipe-modal-close" type="button" aria-label="Close recipe details">×</button><div id="recipe-detail-content"></div></article></div>
+  </body>
+</html>
