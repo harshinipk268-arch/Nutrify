@@ -1,4 +1,4 @@
-const API = "";
+const API = "https://nutrify-2-khbr.onrender.com";
 const GOALS = { calories: 2000, protein: 120, carbs: 250, fats: 70 };
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
